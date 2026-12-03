@@ -67,6 +67,11 @@ def render(rubric):
             entry["guidance"],
             "",
         ])
+        for note in entry.get("notes", []):
+            lines.extend([
+                f'> **Note, {note["date"]}.** {note["text"]} [{note["source"]}]({note["url"]})',
+                "",
+            ])
 
     lines.extend(["## Ratings", ""])
     for value, entry in rubric["statuses"].items():

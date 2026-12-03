@@ -42,7 +42,15 @@
     "postQuantum": {
       "title": "Quantum-resistant protection",
       "definition": "Protection covers both the exchange of data keys and stored signatures used to authorize access or authenticate changes.",
-      "guidance": "Key exchange or wrapping that depends on classical public-key security, for example X25519 or RSA alone, and classical stored signatures, for example Ed25519 or ECDSA, miss. Examples that can meet the rule include ML-KEM, X-Wing or PQXDH for key exchange, ML-DSA or SLH-DSA for signatures, and symmetric keys that never travel over public-key cryptography. Without end-to-end encryption this misses. If end-to-end encryption is optional, assess that mode and use partial if it otherwise meets."
+      "guidance": "Key exchange or wrapping that depends on classical public-key security, for example X25519 or RSA alone, and classical stored signatures, for example Ed25519 or ECDSA, miss. Examples that can meet the rule include ML-KEM, X-Wing or PQXDH for key exchange, ML-DSA or SLH-DSA for signatures, and symmetric keys that never travel over public-key cryptography. Without end-to-end encryption this misses. If end-to-end encryption is optional, assess that mode and use partial if it otherwise meets.",
+      "notes": [
+        {
+          "date": "2026-12-03",
+          "text": "The Cryptography Incident Review Group (CIRG) assessed Anthropic's quantum, quasi-polynomial-time attack on module lattices. Against ML-KEM and ML-DSA it needs vastly more computation than earlier attacks and falls far short of compromising them, but CIRG expects the attack to improve. CIRG recommends continuing the post-quantum transition, choosing the highest security level an application supports, combining schemes with different mathematical foundations, and designing systems that can replace a scheme quickly. The assessment does not change ratings under this criterion.",
+          "source": "CIRG initial assessment",
+          "url": "https://cirg.org/statements/1/"
+        }
+      ]
     },
     "keysNotAccounts": {
       "title": "Device-held identity keys",
@@ -100,6 +108,7 @@
     "Identify the audited product version, platform, data flow, and sync mode. Include any setting or provider choice that changes how data moves.",
     "Rate each user-data flow on its own. For example, trace notes and attachments separately from device writes through the sync queue, merge, server storage, encryption keys, and recovery.",
     "Report practical behavior separately, including access without an account, use of data in another program, and availability during a provider outage. These findings do not enter the category calculation.",
+    "Report cryptographic agility with the practical findings: whether stored keys, ciphertexts, and signatures record their algorithm or version, whether key exchange combines a classical and a post-quantum scheme, for example X25519 with ML-KEM, and whether devices can move to another scheme without breaking sync or existing data. These findings do not enter the category calculation.",
     "For a data flow that the audited sync mode excludes from synchronization, rate criteria 1 and 8 as usual. Rate criteria 2 to 6 as misses and cite the code or documentation that excludes the flow. Give criterion 7 the rating of the identity model the product uses for synchronization. Say at the top of the report that this data does not sync.",
     "The policy for an overall application category and the requirement to audit a separate sync-disabled configuration are open."
   ],
